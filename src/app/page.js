@@ -1,8 +1,51 @@
+"use client"
+import { useState } from "react";
 import Image from "next/image";
+import useSWR from "swr";
+
+const fetcher = (...args) => fetch(...args).then(res => res.json())
 
 export default function Home() {
+  // Use SWR for GET requests
+  const {data, error, isLoading} = useSWR('http://localhost:8001/api/hello', fetcher)
+  if (error) return <div>failed to load</div>
+  if (isLoading) return <div>loading...</div>
+  // const [data, setData] = useState({})
+  // async function getDjangoAPIData() {
+  //   const url = "http://localhost:8001/api/hello";
+  //   try {
+  //     const response = await fetch(url);
+  //     if (!response.ok) {
+  //       throw new Error(`Response status: ${response.status}`);
+  //     }
+
+  //     const result = await response.json();
+  //     // console.log(result);
+  //     setData(result)
+  //   } catch (error) {
+  //     console.error(error.message);
+  //   }
+  // }
+
+  // async function handleClick(params) {
+  //   await getDjangoAPIData();
+  // }
+
   return (
     <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
+      
+      {/* <button 
+       className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
+       onClick={handleClick}
+      >
+        LOOKUP DATA
+      </button> */}
+
+      <div>
+        {JSON.stringify(data)}
+      </div>
+
+      
       <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
         <Image
           className="dark:invert"
